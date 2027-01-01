@@ -1106,12 +1106,21 @@
     calculatePrice();
   }
 
-  function calculatePrice() {
+ function calculatePrice() {
     const select = document.getElementById('cleanType');
-    const base = select ? (parseInt(select.value, 10) || 100) : 100;
+    const selectedVal = select ? select.value : '100';
+    const base = selectedVal === '101' ? 100 : (parseInt(selectedVal, 10) || 100);
+
+    const isNonResidential = (selectedVal === '60' || selectedVal === '101');
+    const roomBtns = document.querySelectorAll('.room-btn');
+    
+    roomBtns.forEach(btn => {
+      btn.style.opacity = isNonResidential ? '0.45' : '1';
+      btn.style.pointerEvents = isNonResidential ? 'none' : 'auto';
+    });
 
     const activeRoom = document.querySelector('.room-btn.active');
-    const roomAdd = activeRoom ? (parseInt(activeRoom.getAttribute('data-add'), 10) || 0) : 0;
+    const roomAdd = (!isNonResidential && activeRoom) ? (parseInt(activeRoom.getAttribute('data-add'), 10) || 0) : 0;
 
     let extrasAdd = 0;
     document.querySelectorAll('.extras-list input[type="checkbox"]:checked').forEach(cb => {
