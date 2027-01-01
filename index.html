@@ -997,34 +997,25 @@
   </footer>
 
  <script>
-  // 1. Расчет цены в калькуляторе
-  function calculatePrice() {
-    const typeSelect = document.getElementById('cleanType');
-    const activeRoom = document.querySelector('.room-btn.active');
-    const checkboxes = document.querySelectorAll('.extras-list input[type="checkbox"]:checked');
-    const totalEl = document.getElementById('totalAmount');
-
-    if (!typeSelect || !totalEl) return;
-
-    let total = parseInt(typeSelect.value, 10) || 100;
-    if (activeRoom) {
-      total += parseInt(activeRoom.getAttribute('data-add'), 10) || 0;
-    }
-    checkboxes.forEach(cb => {
-      total += parseInt(cb.value, 10) || 0;
-    });
-
-    totalEl.textContent = total;
-  }
-
-  // 2. Переключение кнопок комнат
   function selectRoom(btn) {
     document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     calculatePrice();
   }
 
-  // 3. Кнопка бронирования
+  function calculatePrice() {
+    const base = parseInt(document.getElementById('cleanType').value, 10) || 100;
+    const activeRoom = document.querySelector('.room-btn.active');
+    const roomAdd = activeRoom ? parseInt(activeRoom.getAttribute('data-add'), 10) : 0;
+    
+    let extrasAdd = 0;
+    document.querySelectorAll('.extras-list input[type="checkbox"]:checked').forEach(cb => {
+      extrasAdd += parseInt(cb.value, 10) || 0;
+    });
+
+    document.getElementById('totalAmount').textContent = base + roomAdd + extrasAdd;
+  }
+
   const submitBtn = document.getElementById('submitOrderBtn');
   if (submitBtn) {
     submitBtn.addEventListener('click', () => {
@@ -1041,7 +1032,6 @@
     });
   }
 
-  // 4. Аккордеон FAQ
   document.querySelectorAll('.faq-question').forEach(button => {
     button.addEventListener('click', () => {
       const answer = button.nextElementSibling;
