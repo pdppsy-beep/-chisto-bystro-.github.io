@@ -996,70 +996,36 @@
     </div>
   </footer>
 
-  <script>
-    const basePrices = { regular: 100, general: 180, repair: 240 };
-    const roomMultipliers = { 1: 0, 2: 30, 3: 60, 4: 110 };
+ <script>
+  // 1. Расчет цены в калькуляторе
+  function calculatePrice() {
+    const typeSelect = document.getElementById('cleanType');
+    const activeRoom = document.querySelector('.room-btn.active');
+    const checkboxes = document.querySelectorAll('.extras-list input[type="checkbox"]:checked');
+    const totalEl = document.getElementById('totalAmount');
 
-    let currentType = 'regular';
-    let currentRooms = 1;
+    if (!typeSelect || !totalEl) return;
 
-    const typeSelect = document.getElementById('clean-type');
-    const roomBtns = document.querySelectorAll('.room-btn');
-    const addons = document.querySelectorAll('.addon-check');
-    const totalDisplay = document.getElementById('total-price');
-
-    function calculateTotal() {
-      let total = basePrices[currentType] + roomMultipliers[currentRooms];
-      addons.forEach(item => {
-        if (item.checked) total += parseInt(item.value, 10);
-      });
-      if (totalDisplay) totalDisplay.textContent = total + ' BYN';
+    let total = parseInt(typeSelect.value, 10) || 100;
+    if (activeRoom) {
+      total += parseInt(activeRoom.getAttribute('data-add'), 10) || 0;
     }
-
-    if (typeSelect) {
-      typeSelect.addEventListener('change', (e) => {
-        currentType = e.target.value;
-        calculateTotal();
-      });
-    }
-
-    roomBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        roomBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentRooms = parseInt(btn.dataset.rooms, 10);
-        calculateTotal();
-      });
+    checkboxes.forEach(cb => {
+      total += parseInt(cb.value, 10) || 0;
     });
 
-    addons.forEach(item => item.addEventListener('change', calculateTotal));
+    totalEl.textContent = total;
+  }
 
-    const orderForm = document.getElementById('order-form');
-    if (orderForm) {
-      orderForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const phone = document.getElementById('client-phone').value;
-        const price = totalDisplay ? totalDisplay.textContent : '100 BYN';
-        alert(`Спасибо! Ваша заявка на уборку (${price}) принята. Менеджер свяжется с вами по номеру ${phone} в течение 5 минут.`);
-        orderForm.reset();
-        calculateTotal();
-      });
-    }
+  // 2. Переключение кнопок комнат
+  function selectRoom(btn) {
+    document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calculatePrice();
+  }
 
-    document.querySelectorAll('.faq-question').forEach(button => {
-      button.addEventListener('click', () => {
-        const answer = button.nextElementSibling;
-        const isOpen = answer.style.display === 'block';
-        document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
-        document.querySelectorAll('.faq-question span').forEach(s => s.textContent = '+');
-        if (!isOpen) {
-          answer.style.display = 'block';
-          button.querySelector('span').textContent = '−';
-        }
-      });
-    });
-
-    const submitBtn = document.getElementById('submitOrderBtn');
+  // 3. Кнопка бронирования
+  const submitBtn = document.getElementById('submitOrderBtn');
   if (submitBtn) {
     submitBtn.addEventListener('click', () => {
       const phoneInput = document.getElementById('client-phone');
@@ -1074,6 +1040,20 @@
       phoneInput.value = '';
     });
   }
-  </script>
+
+  // 4. Аккордеон FAQ
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const answer = button.nextElementSibling;
+      const isOpen = answer.style.display === 'block';
+      document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+      document.querySelectorAll('.faq-question span').forEach(s => s.textContent = '+');
+      if (!isOpen) {
+        answer.style.display = 'block';
+        button.querySelector('span').textContent = '−';
+      }
+    });
+  });
+</script>
 </body>
 </html>
