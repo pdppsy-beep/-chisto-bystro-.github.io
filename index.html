@@ -806,9 +806,18 @@
           </div>
         </div>
 
-    <div class="calc-total">
-          <span>Итоговая стоимость:</span>
-          <span class="total-price"><span id="totalAmount">100</span> BYN</span>
+    <div class="form-group">
+          <label class="form-label">Промокод на скидку</label>
+          <input type="text" id="promoInput" class="form-input" placeholder="Введите промокод" oninput="calculatePrice()">
+          <small id="promoStatus" style="display:block; margin-top:4px; color:#00B67A; font-weight:600;"></small>
+        </div>
+
+        <div class="calc-total">
+          <span>Итого к оплате:</span>
+          <span class="total-price">
+            <del id="oldPrice" style="display:none; color:#94a3b8; font-size:16px; margin-right:6px;"></del>
+            <span id="totalAmount">100</span> BYN
+          </span>
         </div>
 
         <div style="margin: 14px 0;">
