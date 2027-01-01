@@ -1,192 +1,487 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Клининг в Минске «Чистый Дом» — профессиональная уборка квартир, домов и офисов</title>
-    <meta name="description" content="Профессиональные клининговые услуги в Минске и Минском районе. Генеральная уборка, уборка после ремонта, мытье окон и химчистка мебели. Расчет стоимости за 5 минут!">
-    <meta name="keywords" content="клининг Минск, уборка квартир Минск, уборка после ремонта, химчистка мебели Минск, мойка окон, Чистый Дом">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph для соцсетей и мессенджеров -->
-    <meta property="og:title" content="Клининг в Минске «Чистый Дом» — идеальная чистота без хлопот">
-    <meta property="og:description" content="Генеральная и поддерживающая уборка, уборка после ремонта, химчистка мебели в Минске. Узнайте стоимость по запросу.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ru_BY">
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Микроразметка Schema.org для локального SEO в Минске -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HomeAndConstructionBusiness",
-      "name": "Чистый Дом — Клининговая компания",
-      "description": "Профессиональная уборка квартир, коттеджей и офисов в Минске",
-      "areaServed": {
-        "@type": "City",
-        "name": "Минск"
-      },
-      "telephone": "+375290000000",
-      "priceRange": "По запросу"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чистый Дом — Клининг в Минске от 100 BYN | Заказ онлайн за 2 минуты</title>
+  <meta name="description" content="Профессиональная уборка квартир, домов и офисов в Минске от 100 BYN. Онлайн-расчет стоимости за 1 минуту, проверенные клинеры, оплата после приемки." />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0077FF;
+      --primary-hover: #005CE6;
+      --primary-light: #EEF6FF;
+      --accent: #00B67A;
+      --dark: #111827;
+      --text: #374151;
+      --muted: #6B7280;
+      --bg: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --border: #E5E7EB;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
     }
-    </script>
-</head>
-<body>
 
-    <!-- Шапка сайта -->
-    <header class="header">
-        <div class="container header__inner">
-            <a href="#" class="logo">
-                <span class="logo__icon">✨</span>
-                <div class="logo__text">
-                    <strong>Чистый Дом</strong>
-                    <span>Клининг в Минске</span>
-                </div>
-            </a>
-            <nav class="nav">
-                <a href="#services">Услуги</a>
-                <a href="#advantages">Преимущества</a>
-                <a href="#how-we-work">Как мы работаем</a>
-                <a href="#contacts">Контакты</a>
-            </nav>
-            <div class="header__contacts">
-                <a href="tel:+37529" class="phone-link">+375 (29) ...-..-..</a>
-                <a href="#order-form" class="btn btn--small">Рассчитать цену</a>
-            </div>
-        </div>
-    </header>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- Главный экран (Hero) -->
-    <section class="hero">
-        <div class="container hero__inner">
-            <div class="hero__content">
-                <span class="badge">Работаем по всему Минску и до 20 км от МКАД</span>
-                <h1>Профессиональный клининг квартир, домов и офисов в Минске</h1>
-                <p>Вернем идеальную чистоту и свежесть вашему пространству. Используем безопасную гипоаллергенную химию и профессиональное оборудование Karcher.</p>
-                <div class="hero__actions">
-                    <a href="#order-form" class="btn btn--primary">Узнать стоимость уборки</a>
-                    <a href="https://t.me" target="_blank" class="btn btn--outline">Написать в Telegram</a>
-                </div>
-                <div class="hero__stats">
-                    <div class="stat-item">
-                        <strong>от 2 часов</strong>
-                        <span>выезд бригады</span>
-                    </div>
-                    <div class="stat-item">
-                        <strong>Эко-средства</strong>
-                        <span>безопасно для детей и животных</span>
-                    </div>
-                    <div class="stat-item">
-                        <strong>Гарантия</strong>
-                        <span>оплата после приемки работы</span>
-                    </div>
-                </div>
-            </div>
-            <div class="hero__image">
-                <img src="images/cleaning-hero.jpg" alt="Профессиональная уборка квартиры в Минске — Чистый Дом">
-            </div>
-        </div>
-    </section>
+    html {
+      scroll-behavior: smooth;
+    }
 
-    <!-- Блок услуг -->
-    <section id="services" class="services section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Наши клининговые услуги</h2>
-                <p>Стоимость зависит от площади и степени загрязнения — рассчитаем точную цену за 5 минут по запросу</p>
-            </div>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
 
-            <div class="services__grid">
-                <!-- Услуга 1 -->
-                <article class="card">
-                    <div class="card__img">
-                        <img src="images/service-general.jpg" alt="Генеральная уборка квартиры Минск">
-                    </div>
-                    <div class="card__body">
-                        <h3>Генеральная уборка</h3>
-                        <p>Комплексная глубокая очистка всех поверхностей от пола до потолка: удаление сложного жира на кухне, водного камня в санузле, обеспыливание стен и мебели.</p>
-                        <div class="card__footer">
-                            <span class="price-tag">Цена: по запросу</span>
-                            <button class="btn btn--secondary select-service" data-service="Генеральная уборка">Заказать расчет</button>
-                        </div>
-                    </div>
-                </article>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-                <!-- Услуга 2 -->
-                <article class="card">
-                    <div class="card__img">
-                        <img src="images/service-repair.jpg" alt="Уборка после ремонта Минск">
-                    </div>
-                    <div class="card__body">
-                        <h3>Уборка после ремонта</h3>
-                        <p>Удаление строительной пыли промышленными пылесосами, очистка следов краски, затирки, клея и скотча с окон, плитки, сантехники и напольных покрытий.</p>
-                        <div class="card__footer">
-                            <span class="price-tag">Цена: по запросу</span>
-                            <button class="btn btn--secondary select-service" data-service="Уборка после ремонта">Заказать расчет</button>
-                        </div>
-                    </div>
-                </article>
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-                <!-- Услуга 3 -->
-                <article class="card">
-                    <div class="card__img">
-                        <img src="images/service-regular.jpg" alt="Поддерживающая уборка квартир Минск">
-                    </div>
-                    <div class="card__body">
-                        <h3>Поддерживающая уборка</h3>
-                        <p>Регулярное поддержание чистоты в квартире или коттедже. Влажная уборка полов, протирка пыли, уборка санузлов, зеркал и кухонной зоны.</p>
-                        <div class="card__footer">
-                            <span class="price-tag">Цена: по запросу</span>
-                            <button class="btn btn--secondary select-service" data-service="Поддерживающая уборка">Заказать расчет</button>
-                        </div>
-                    </div>
-                </article>
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-                <!-- Услуга 4 -->
-                <article class="card">
-                    <div class="card__img">
-                        <img src="images/service-windows.jpg" alt="Мойка окон и лоджий Минск">
-                    </div>
-                    <div class="card__body">
-                        <h3>Мойка окон, балконов и фасадов</h3>
-                        <p>Двусторонняя мойка стекол, рамы, откосов, отливов и москитных сеток до идеального блеска без разводов. Работаем на любом этаже.</p>
-                        <div class="card__footer">
-                            <span class="price-tag">Цена: по запросу</span>
-                            <button class="btn btn--secondary select-service" data-service="Мойка окон и балконов">Заказать расчет</button>
-                        </div>
-                    </div>
-                </article>
+    /* Top Promo Bar (как на Helpling) */
+    .top-bar {
+      background: linear-gradient(90deg, #005CE6, #0077FF);
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 16px;
+    }
 
-                <!-- Услуга 5 -->
-                <article class="card">
-                    <div class="card__img">
-                        <img src="images/service-chem.jpg" alt="Химчистка мягкой мебели и ковров Минск">
-                    </div>
-                    <div class="card__body">
-                        <h3>Химчистка мебели и ковров</h3>
-                        <p>Глубокая экстракторная чистка диванов, матрасов, кресел и ковровых покрытий на дому. Выводим пятна, пылевых клещей и неприятные запахи.</p>
-                        <div class="card__footer">
-                            <span class="price-tag">Цена: по запросу</span>
-                            <button class="btn btn--secondary select-service" data-service="Химчистка мебели и ковров">Заказать расчет</button>
-                        </div>
-                    </div>
-                </article>
+    .top-bar span {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
 
-                <!-- Услуга 6 -->
-                <article class="card">
-                    <div class="card__img">
-                        <img src="images/service-office.jpg" alt="Уборка офисов и коммерческих помещений Минск">
-                    </div>
-                    <div class="card__body">
-                        <h3>Уборка офисов и коммерции</h3>
-                        <p>Разовый или регулярный клининг офисов, салонов красоты, магазинов и кафе в удобное для вашего бизнеса время (утром, вечером или в выходные).</p>
-                        <div class="card__footer">
-                            <span class="price-tag">Цена: по запросу</span>
-                            <button class="btn btn--secondary select-service" data-service="Уборка офисов и коммерции">Заказать расчет</button>
-                        </div>
-                    </div>
-                </article>
-            </div> 
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 21px;
+      color: var(--dark);
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-link {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 119, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 64px;
+      background: linear-gradient(180deg, #F4F9FF 0%, #FFFFFF 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .geo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Quick Calculator Card in Hero */
+    .calc-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(17, 24, 39, 0.08);
+    }
+
+    .calc-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .calc-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--dark);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-select:focus, .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .rooms-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .room-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--dark);
+      transition: all 0.15s;
+    }
+
+    .room-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .extra-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .extra-item input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .calc-total-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .total-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .total-price span {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Section Commons */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* 3 Steps (как на Helpling) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .step-card {
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+    }
+
+    .step-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Stats Band (как на Helpling) */
+    .stats-band {
+      background: var(--dark);
+      color: #fff;
+      padding: 48px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 34px;
+      font-weight: 800;
+      color: #60A5FA;
+      margin-bottom: 4px;
+    }
+
+    .stat-item span {
+      font-size: 14px;
+      color: #D1D5DB;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
