@@ -1090,10 +1090,11 @@
   </footer>
 
  <script>
- function setService(tariffVal) {
+<script>
+  function setService(tariffVal) {
     const select = document.getElementById('cleanType');
     if (select) {
-      select.value = tariffVal;
+      select.value = String(tariffVal);
       calculatePrice();
     }
   }
@@ -1105,17 +1106,21 @@
   }
 
   function calculatePrice() {
-    const base = parseInt(document.getElementById('cleanType').value, 10) || 100;
+    const select = document.getElementById('cleanType');
+    const base = select ? (parseInt(select.value, 10) || 100) : 100;
+
     const activeRoom = document.querySelector('.room-btn.active');
-    const roomAdd = activeRoom ? parseInt(activeRoom.getAttribute('data-add'), 10) : 0;
-    
+    const roomAdd = activeRoom ? (parseInt(activeRoom.getAttribute('data-add'), 10) || 0) : 0;
+
     let extrasAdd = 0;
     document.querySelectorAll('.extras-list input[type="checkbox"]:checked').forEach(cb => {
       extrasAdd += parseInt(cb.value, 10) || 0;
     });
 
     const rawTotal = base + roomAdd + extrasAdd;
-    const promoCode = (document.getElementById('promoInput')?.value || '').trim().toUpperCase();
+    const promoInput = document.getElementById('promoInput');
+    const promoCode = promoInput ? promoInput.value.trim().toUpperCase() : '';
+    
     const statusEl = document.getElementById('promoStatus');
     const oldPriceEl = document.getElementById('oldPrice');
     const totalEl = document.getElementById('totalAmount');
@@ -1127,43 +1132,47 @@
         oldPriceEl.textContent = rawTotal + ' BYN';
         oldPriceEl.style.display = 'inline';
       }
-      totalEl.textContent = discounted;
+      if (totalEl) totalEl.textContent = discounted;
     } else {
       if (statusEl) statusEl.textContent = '';
       if (oldPriceEl) oldPriceEl.style.display = 'none';
-      totalEl.textContent = rawTotal;
+      if (totalEl) totalEl.textContent = rawTotal;
     }
   }
 
-    document.getElementById('totalAmount').textContent = base + roomAdd + extrasAdd;
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    calculatePrice();
 
-  const submitBtn = document.getElementById('submitOrderBtn');
-  if (submitBtn) {
-    submitBtn.addEventListener('click', () => {
-      const phoneInput = document.getElementById('client-phone');
-      const successMsg = document.getElementById('orderSuccessMsg');
-      if (!phoneInput.value.trim()) {
-        phoneInput.style.borderColor = '#ef4444';
-        phoneInput.focus();
-        return;
-      }
-      phoneInput.style.borderColor = '#cbd5e1';
-      successMsg.style.display = 'block';
-      phoneInput.value = '';
-    });
-  }
+    const submitBtn = document.getElementById('submitOrderBtn');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        const phoneInput = document.getElementById('client-phone');
+        const successMsg = document.getElementById('orderSuccessMsg');
+        if (!phoneInput || !phoneInput.value.trim()) {
+          if (phoneInput) {
+            phoneInput.style.borderColor = '#ef4444';
+            phoneInput.focus();
+          }
+          return;
+        }
+        phoneInput.style.borderColor = '#cbd5e1';
+        if (successMsg) successMsg.style.display = 'block';
+        phoneInput.value = '';
+      });
+    }
 
-  document.querySelectorAll('.faq-question').forEach(button => {
-    button.addEventListener('click', () => {
-      const answer = button.nextElementSibling;
-      const isOpen = answer.style.display === 'block';
-      document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
-      document.querySelectorAll('.faq-question span').forEach(s => s.textContent = '+');
-      if (!isOpen) {
-        answer.style.display = 'block';
-        button.querySelector('span').textContent = '−';
-      }
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const answer = button.nextElementSibling;
+        const isOpen = answer.style.display === 'block';
+        document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+        document.querySelectorAll('.faq-question span').forEach(s => s.textContent = '+');
+        if (!isOpen) {
+          answer.style.display = 'block';
+          const span = button.querySelector('span');
+          if (span) span.textContent = '−';
+        }
+      });
     });
   });
 </script>
