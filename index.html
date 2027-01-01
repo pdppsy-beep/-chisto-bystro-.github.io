@@ -1058,6 +1058,22 @@
         }
       });
     });
+
+    const submitBtn = document.getElementById('submitOrderBtn');
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      const phoneInput = document.getElementById('client-phone');
+      const successMsg = document.getElementById('orderSuccessMsg');
+      if (!phoneInput.value.trim()) {
+        phoneInput.style.borderColor = '#ef4444';
+        phoneInput.focus();
+        return;
+      }
+      phoneInput.style.borderColor = '#cbd5e1';
+      successMsg.style.display = 'block';
+      phoneInput.value = '';
+    });
+  }
   </script>
 </body>
 </html>
