@@ -484,4 +484,359 @@
       gap: 28px;
     }
 
-    .service-card {
+ .service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .service-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .service-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .service-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .service-price {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    /* HOW IT WORKS (3 STEPS) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .step-card {
+      text-align: center;
+      padding: 32px 24px;
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      position: relative;
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .step-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* STATS BAND */
+    .stats-band {
+      background: var(--primary);
+      color: #fff;
+      padding: 48px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* ADVANTAGES (6 CARDS) */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .adv-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    .adv-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .adv-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .adv-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* REVIEWS */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: #fff;
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .stars {
+      color: #F59E0B;
+      font-size: 18px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+    .review-text {
+      font-size: 15px;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .review-author {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* FAQ ACCORDION */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 18px 24px;
+      background: none;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question:hover {
+      background: var(--bg-light);
+    }
+    .faq-answer {
+      padding: 0 24px 18px;
+      color: var(--text-muted);
+      font-size: 15px;
+      display: none;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 60px 0 30px;
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col a {
+      color: #94A3B8;
+      text-decoration: none;
+    }
+    .footer-col a:hover {
+      color: #fff;
+    }
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 24px;
+      text-align: center;
+      color: #64748B;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP PROMO BAR -->
+  <div class="top-bar">
+    ✨ Спецпредложение: <strong>скидка 15%</strong> на первую уборку по промокоду <strong>CHISTO15</strong>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">✨ Чистый <span>Дом</span></a>
+      <nav class="nav-links">
+        <a href="#how">Как это работает</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Частые вопросы</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+375290000000" class="phone-link">+375 (29) 000-00-00</a>
+        <a href="#calculator" class="btn btn-primary">Заказать уборку</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO + CALCULATOR -->
+  <section class="hero" id="calculator">
+    <div class="container hero-grid">
+      <div>
+        <h1>Закажите уборку квартиры в Минске за 2 минуты</h1>
+        <ul class="hero-bullets">
+          <li>Фиксированная цена до начала работ — от 100 BYN</li>
+          <li>Проверенные клинеры с обучением и страховкой</li>
+          <li>Привозим свой инвентарь и безопасную эко-химию</li>
+          <li>Оплата картой или наличными строго после приемки</li>
+        </ul>
+        <img src="images/cleaning-hero.jpg" alt="Профессиональный клининг в Минске" style="border-radius: 14px; max-height: 260px; width: 100%; object-fit: cover;">
+      </div>
+
+      <!-- INTERACTIVE CALCULATOR CARD -->
+      <div class="calc-card">
+        <div class="calc-title">Рассчитать стоимость онлайн</div>
+        
+        <div class="form-group">
+          <label class="form-label">Тип уборки</label>
+          <select id="cleanType" class="form-select" onchange="calculatePrice()">
+            <option value="100">Поддерживающая уборка (от 100 BYN)</option>
+            <option value="180">Генеральная уборка (от 180 BYN)</option>
+            <option value="240">Уборка после ремонта (от 240 BYN)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Количество комнат</label>
+          <div class="room-btns">
+            <button type="button" class="room-btn active" data-add="0" onclick="selectRoom(this)">1-комн.</button>
+            <button type="button" class="room-btn" data-add="25" onclick="selectRoom(this)">2-комн.</button>
+            <button type="button" class="room-btn" data-add="50" onclick="selectRoom(this)">3-комн.</button>
+            <button type="button" class="room-btn" data-add="90" onclick="selectRoom(this)">Дом / 4+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Дополнительные опции</label>
+          <div class="extras-list">
+            <label class="extra-item">
+              <input type="checkbox" value="20" onchange="calculatePrice()"> Мытье духовки изнутри (+20 BYN)
+            </label>
+            <label class="extra-item">
+              <input type="checkbox" value="25" onchange="calculatePrice()"> Мытье холодильника (+25 BYN)
+            </label>
+            <label class="extra-item">
+              <input type="checkbox" value="30" onchange="calculatePrice()"> Мытье окон до 3 шт. (+30 BYN)
+            </label>
+          </div>
+        </div>
+
+        <div class="calc-total">
+          <span>Итоговая стоимость:</span>
+          <span class="total-price"><span id="totalAmount">100</span> BYN</span>
+        </div>
+
+        <div class="form-group">
+          <input type="tel" id="clientPhone" class="form-input" placeholder="+375 (__) ___-__-__" required>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 16px;" onclick="submitOrder()">
+          Забронировать уборку
+        </button>
+        <p id="orderSuccess" style="display:none; color: #059669; font-weight: 600; margin-top: 12px; text-align: center;">
+          ✅ Заявка принята! Менеджер свяжется с вами в течение 5 минут.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (3 STEPS LIKE HELPLING) -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <h2>Закажите уборку в 3 простых шага</h2>
+        <p>Никаких долгих согласований и скрытых доплат на месте</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Выберите параметры</h3>
+          <p>Укажите количество комнат, тип уборки и удобное время в калькуляторе выше.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
