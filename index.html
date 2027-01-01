@@ -1090,6 +1090,14 @@
   </footer>
 
  <script>
+ function setService(tariffVal) {
+    const select = document.getElementById('cleanType');
+    if (select) {
+      select.value = tariffVal;
+      calculatePrice();
+    }
+  }
+
   function selectRoom(btn) {
     document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -1105,6 +1113,27 @@
     document.querySelectorAll('.extras-list input[type="checkbox"]:checked').forEach(cb => {
       extrasAdd += parseInt(cb.value, 10) || 0;
     });
+
+    const rawTotal = base + roomAdd + extrasAdd;
+    const promoCode = (document.getElementById('promoInput')?.value || '').trim().toUpperCase();
+    const statusEl = document.getElementById('promoStatus');
+    const oldPriceEl = document.getElementById('oldPrice');
+    const totalEl = document.getElementById('totalAmount');
+
+    if (promoCode === 'CHISTO15') {
+      const discounted = Math.round(rawTotal * 0.85);
+      if (statusEl) statusEl.textContent = 'Скидка 15% применена!';
+      if (oldPriceEl) {
+        oldPriceEl.textContent = rawTotal + ' BYN';
+        oldPriceEl.style.display = 'inline';
+      }
+      totalEl.textContent = discounted;
+    } else {
+      if (statusEl) statusEl.textContent = '';
+      if (oldPriceEl) oldPriceEl.style.display = 'none';
+      totalEl.textContent = rawTotal;
+    }
+  }
 
     document.getElementById('totalAmount').textContent = base + roomAdd + extrasAdd;
   }
